@@ -57,7 +57,7 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: "Malz-Skin - Premium Skincare",
+  title: "Mahz-Skin - Premium Skincare",
   description: "Luxury skincare products for radiant, healthy skin",
   generator: "v0.app",
 }
