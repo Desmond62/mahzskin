@@ -35,7 +35,7 @@ export function WelcomeBanner() {
         dismissed ? "-translate-y-full" : "translate-y-0"
       }`}
     >
-      <div className="bg-gradient-to-r from-[#c9a98a] via-[#e8c9b0] to-[#c9a98a] border-b border-[#b8956e] shadow-md">
+      <div className="bg-linear-to-r from-[#c9a98a] via-[#e8c9b0] to-[#c9a98a] border-b border-[#b8956e] shadow-md">
         <div className="px-3 sm:px-4 py-2.5 sm:py-3">
 
           {/* Mobile layout: stacked */}
@@ -77,10 +77,10 @@ export function WelcomeBanner() {
               <Sparkles className="h-4 w-4 text-[#7a4f2e] shrink-0" />
               <p className="text-sm text-[#4a2e1a] font-medium">
                 <span className="hidden md:inline">
-                  Welcome to Malz-Skin! ✨ Sign in or create an account to save your cart and enjoy the full experience.
+                  Welcome to Mahz-Skin! ✨ Sign in or create an account to save your cart and enjoy the full experience.
                 </span>
                 <span className="md:hidden">
-                  Welcome to Malz-Skin! ✨ Sign in to save your cart &amp; wishlist.
+                  Welcome to Mahz-Skin! ✨ Sign in to save your cart &amp; wishlist.
                 </span>
               </p>
             </div>
