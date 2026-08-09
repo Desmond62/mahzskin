@@ -23,7 +23,7 @@ export default function AboutUsPage() {
                 <div className="lg:order-1">
                   <div className="relative aspect-4/5 rounded-lg overflow-hidden group cursor-pointer">
                     <Image
-                      src="/care.webp"
+                      src="/about-img.jpeg"
                       alt="Beautiful woman with glowing skin"
                       fill
                       className="object-cover transition-transform duration-300 group-hover:scale-110"
@@ -62,7 +62,7 @@ MAHZ SKIN develops results-driven formulations that perform well with every comp
                 <div className="lg:order-2">
                   <div className="relative aspect-4/5 rounded-lg overflow-hidden group cursor-pointer">
                     <Image
-                      src="/our-vision.jpg"
+                      src="/about-cruise.jpeg"
                       alt="malzskin face serrum Product"
                       fill
                       className="object-cover transition-transform duration-300 group-hover:scale-110"
@@ -99,7 +99,7 @@ MAHZ SKIN develops results-driven formulations that perform well with every comp
                 <div className="lg:order-1">
                   <div className="relative aspect-4/5 rounded-lg overflow-hidden group cursor-pointer">
                     <Image
-                      src="/dripping-cream.jpeg"
+                      src="/about-bottlewash.jpeg"
                       alt="malzskin Aore Product"
                       fill
                       sizes="(max-width: 768px) 100vw, 50vw"
