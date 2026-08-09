@@ -93,7 +93,7 @@ export default function HomePage() {
             <FadeInRight className="relative lg:order-2">
               <div className="relative aspect-square rounded-2xl overflow-hidden group cursor-pointer h-full">
                 <Image
-                  src="/girlie-cream.jpeg"
+                  src="/homeimg.jpeg"
                   alt="Mahzskin Products"
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
                   width={600}
@@ -125,7 +125,7 @@ export default function HomePage() {
               </h1>
               <p className="text-lg text-muted-foreground max-w-md">
                Purely thoughtful formulations. Designed for long-term skin health,
-created to enhance your skin’s natural richness.
+               created to enhance your skin’s natural richness.
               </p>
               <div className="flex gap-4">
                 <Button size="lg" asChild>
@@ -159,9 +159,9 @@ created to enhance your skin’s natural richness.
             <FadeInUp delay={100}>
               <div className="group relative aspect-4/5 rounded-2xl overflow-hidden bg-linear-to-br from-pink-100 to-pink-50 cursor-pointer">
                 <Image
-                  src="/shelf-image.jpeg"
+                  src="/facial-img.jpeg"
                   alt="Range"
-                  width={400}
+                  width={600}
                   height={500}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />
@@ -182,7 +182,7 @@ created to enhance your skin’s natural richness.
             <FadeInUp delay={200}>
               <div className="group relative aspect-4/5 rounded-2xl overflow-hidden bg-linear-to-br from-blue-100 to-blue-50 cursor-pointer">
                 <Image
-                  src="/baby-face.jpeg"
+                  src="/girlie-cream.jpeg"
                   alt="Care"
                   width={400}
                   height={500}
@@ -348,7 +348,7 @@ created to enhance your skin’s natural richness.
             <FadeInRight className="relative h-full lg:order-2">
               <div className="relative aspect-square rounded-2xl overflow-hidden group cursor-pointer h-full">
                 <Image
-                  src="/sparkling-bottle-cream.jpeg"
+                  src="/home-page.jpeg"
                   alt=" bottle cream "
                   width={600}
                   height={400}
