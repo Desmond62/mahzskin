@@ -1534,7 +1534,7 @@ src/
 │   └── admin/
 │       ├── AdminLayout.tsx
 │       ├── Sidebar.tsx
-│       ├── Header.tsx
+│       ├── 
 │       ├── MetricCard.tsx
 │       ├── Table.tsx
 │       ├── Pagination.tsx
