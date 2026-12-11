@@ -56,7 +56,7 @@ export default function CartPage() {
   const total = subtotal + shippingConverted
 
   return (
-    <div className="min-h-screen bg-[#F8E7DD]">
+    <div className="min-h-screen bg-[#F8E7DD] pt-[120px] md:pt-[140px]">
       <div className="container mx-auto px-4 py-12">
       <div className="max-w-6xl mx-auto">
         <h1 className="text-3xl font-bold mb-2">YOUR CART</h1>

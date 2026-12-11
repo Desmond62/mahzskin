@@ -118,8 +118,8 @@ export function Header() {
   return (
     <>
       {/* Top banner - hide completely when scrolled */}
-      <div className={`fixed top-0 left-0 right-0 z-60 bg-[#FFF8E7] text-center py-2 px-4 transition-all duration-300 ${
-        isScrolled ? 'hidden' : 'block'
+      <div className={`fixed top-0 left-0 right-0 z-[60] bg-[#FFF8E7] text-center py-2 px-4 transition-transform duration-300 ${
+        isScrolled ? '-translate-y-full opacity-0 pointer-events-none' : 'translate-y-0 opacity-100'
       }`}>
         <p className="text-xs sm:text-sm text-foreground">
           5% discount for first orders above ₦500,000{" "}
@@ -139,44 +139,92 @@ export function Header() {
         } ${isHeaderVisible ? "translate-y-0" : "-translate-y-full"}`}
       >
         <div className="container mx-auto px-3 sm:px-4">
-          {/* Scrolled simplified header - shown when scrolled */}
-          {isScrolled && (
-            <div className="flex items-center justify-between py-2 sm:py-3 gap-2 sm:gap-4">
-              {/* Left: Menu Icon (mobile only) */}
-              <div className="lg:hidden">
-                <button
-                  onClick={toggleMobileMenu}
-                  className="hover:text-primary transition-colors p-1"
-                  aria-label="Menu"
-                >
-                  <Menu className="h-7 w-7" strokeWidth={2.5} />
-                </button>
+          {/* Mobile header */}
+          <div className="md:hidden flex items-center justify-between py-1.5 gap-2">
+            {/* Left: Menu Icon */}
+            <button
+              onClick={toggleMobileMenu}
+              className="hover:text-primary transition-colors p-1"
+              aria-label="Menu"
+            >
+              <Menu className="h-6 w-6" strokeWidth={2.5} />
+            </button>
+
+            {/* Center: Logo */}
+            <Link href="/" className="shrink-0">
+              <div className="text-center">
+                <Image src="/logo-removebg-preview.png"
+                alt="Mahzskin Logo"
+                width={80}
+                height={80}
+                className={`object-cover w-auto transition-all duration-300 ${
+                  isScrolled ? 'h-12' : 'h-16'
+                }`} />
               </div>
+            </Link>
 
-              {/* Left: Logo (desktop) */}
-              <Link href="/" className="hidden lg:block shrink-0">
-                <Image
-                  src="/logo-removebg-preview.png"
-                  alt="Mahz Logo"
-                  width={80}
-                  height={80}
-                  className="object-cover h-14 sm:h-16 w-auto"
-                />
+            {/* Right: Icons */}
+            <div className="flex items-center gap-1.5">
+              <button
+                onClick={toggleSearch}
+                className="hover:text-primary transition-colors p-1"
+                aria-label="Search"
+              >
+                <Search className="h-5 w-5" strokeWidth={2.5} />
+              </button>
+
+              <Link
+                href="/wishlist"
+                className="relative hover:text-primary transition-colors p-1"
+                aria-label="Wishlist"
+              >
+                <Heart className="h-5 w-5" strokeWidth={2.5} />
+                {wishlistCount > 0 && (
+                  <span className="absolute -top-1 -right-1 bg-primary text-primary-foreground text-xs rounded-full h-4 w-4 flex items-center justify-center font-medium text-[10px]">
+                    {wishlistCount}
+                  </span>
+                )}
               </Link>
 
-              {/* Center: Logo (mobile) */}
-              <Link href="/" className="lg:hidden absolute left-1/2 transform -translate-x-1/2">
-                <Image
-                  src="/logo-removebg-preview.png"
-                  alt="Mahz Logo"
-                  width={80}
-                  height={80}
-                  className="object-cover h-14 w-auto"
-                />
-              </Link>
+              <button
+                onClick={() => {
+                  window.dispatchEvent(new Event("toggleCart"));
+                }}
+                className="relative hover:text-primary transition-colors p-1"
+                aria-label="Shopping cart"
+              >
+                <ShoppingCart className="h-5 w-5" strokeWidth={2.5} />
+                {cartCount > 0 && (
+                  <span className="absolute -top-1 -right-1 bg-primary text-primary-foreground text-xs rounded-full h-4 w-4 flex items-center justify-center font-medium text-[10px]">
+                    {cartCount}
+                  </span>
+                )}
+              </button>
+            </div>
+          </div>
 
-              {/* Center: Navigation - Desktop only */}
-              <nav className="hidden lg:block flex-1">
+          {/* Desktop header */}
+          <div className="hidden md:flex items-center justify-between py-2 gap-4">
+            {/* Left: Currency Selector or Logo when scrolled */}
+            <div className="shrink-0 w-[120px]">
+              {isScrolled ? (
+                <Link href="/">
+                  <Image
+                    src="/logo-removebg-preview.png"
+                    alt="Mahz Logo"
+                    width={80}
+                    height={80}
+                    className="object-cover h-14 w-auto"
+                  />
+                </Link>
+              ) : (
+                <CurrencySelector />
+              )}
+            </div>
+
+            {/* Center: Logo or Navigation */}
+            {isScrolled ? (
+              <nav className="flex-1">
                 <ul className="flex items-center justify-center gap-4 xl:gap-6">
                   {NAV_LINKS.map((link) => (
                     <li key={link.href} className="relative">
@@ -218,176 +266,59 @@ export function Header() {
                   ))}
                 </ul>
               </nav>
+            ) : (
+              <Link href="/" className="shrink-0">
+                <div className="text-center">
+                  <Image src="/logo-removebg-preview.png"
+                  alt="Mahzskin Logo"
+                  width={100}
+                  height={100}
+                  className="object-cover h-20 w-auto" />
+                </div>
+              </Link>
+            )}
 
-              {/* Right: Search, Wishlist, Cart */}
-              <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-                <button
-                  onClick={toggleSearch}
-                  className="hover:text-primary transition-colors p-1"
-                  aria-label="Search"
-                >
-                  <Search className="h-6 w-6" strokeWidth={2.5} />
-                </button>
+            {/* Right: Search, User, Wishlist, Cart */}
+            <div className="flex items-center gap-4 w-[120px] justify-end">
+              <button
+                onClick={toggleSearch}
+                className="hover:text-primary transition-colors"
+                aria-label="Search"
+              >
+                <Search className="h-6 w-6" strokeWidth={2.5} />
+              </button>
 
-                <Link
-                  href="/wishlist"
-                  className="relative hover:text-primary transition-colors p-1"
-                  aria-label="Wishlist"
-                >
-                  <Heart className="h-6 w-6" strokeWidth={2.5} />
-                  {wishlistCount > 0 && (
-                    <span className="absolute -top-1 -right-1 bg-primary text-primary-foreground text-xs rounded-full h-4 w-4 sm:h-5 sm:w-5 flex items-center justify-center font-medium text-[9px] sm:text-[10px]">
-                      {wishlistCount}
-                    </span>
-                  )}
-                </Link>
+              <UserMenu />
 
-                <button
-                  onClick={() => {
-                    window.dispatchEvent(new Event("toggleCart"));
-                  }}
-                  className="relative hover:text-primary transition-colors p-1"
-                  aria-label="Shopping cart"
-                >
-                  <ShoppingCart className="h-6 w-6" strokeWidth={2.5} />
-                  {cartCount > 0 && (
-                    <span className="absolute -top-1 -right-1 bg-primary text-primary-foreground text-xs rounded-full h-4 w-4 sm:h-5 sm:w-5 flex items-center justify-center font-medium text-[9px] sm:text-[10px]">
-                      {cartCount}
-                    </span>
-                  )}
-                </button>
-              </div>
+              <Link
+                href="/wishlist"
+                className="relative hover:text-primary transition-colors"
+                aria-label="Wishlist"
+              >
+                <Heart className="h-6 w-6" strokeWidth={2.5} />
+                {wishlistCount > 0 && (
+                  <span className="absolute -top-1 -right-1 bg-primary text-primary-foreground text-xs rounded-full h-5 w-5 flex items-center justify-center font-medium text-[10px]">
+                    {wishlistCount}
+                  </span>
+                )}
+              </Link>
+
+              <button
+                onClick={() => {
+                  window.dispatchEvent(new Event("toggleCart"));
+                }}
+                className="relative hover:text-primary transition-colors"
+                aria-label="Shopping cart"
+              >
+                <ShoppingCart className="h-6 w-6" strokeWidth={2.5} />
+                {cartCount > 0 && (
+                  <span className="absolute -top-1 -right-1 bg-primary text-primary-foreground text-xs rounded-full h-5 w-5 flex items-center justify-center font-medium text-[10px]">
+                    {cartCount}
+                  </span>
+                )}
+              </button>
             </div>
-          )}
-
-          {/* Full header - shown when not scrolled */}
-          {!isScrolled && (
-            <>
-              {/* Mobile header */}
-              <div className="md:hidden flex items-center justify-between py-1.5 gap-2">
-                {/* Left: Menu Icon */}
-                <button
-                  onClick={toggleMobileMenu}
-                  className="hover:text-primary transition-colors p-1"
-                  aria-label="Menu"
-                >
-                  <Menu className="h-6 w-6" strokeWidth={2.5} />
-                </button>
-
-                {/* Center: Logo */}
-                <Link href="/" className="shrink-0">
-                  <div className="text-center">
-                    <Image src="/logo-removebg-preview.png"
-                    alt="Mahzskin Logo"
-                    width={80}
-                    height={80}
-                    className="object-cover h-16 w-auto" />
-                  </div>
-                </Link>
-
-                {/* Right: Icons */}
-                <div className="flex items-center gap-1.5">
-                  <button
-                    onClick={toggleSearch}
-                    className="hover:text-primary transition-colors p-1"
-                    aria-label="Search"
-                  >
-                    <Search className="h-5 w-5" strokeWidth={2.5} />
-                  </button>
-
-                  <Link
-                    href="/wishlist"
-                    className="relative hover:text-primary transition-colors p-1"
-                    aria-label="Wishlist"
-                  >
-                    <Heart className="h-5 w-5" strokeWidth={2.5} />
-                    {wishlistCount > 0 && (
-                      <span className="absolute -top-1 -right-1 bg-primary text-primary-foreground text-xs rounded-full h-4 w-4 flex items-center justify-center font-medium text-[10px]">
-                        {wishlistCount}
-                      </span>
-                    )}
-                  </Link>
-
-                  <button
-                    onClick={() => {
-                      window.dispatchEvent(new Event("toggleCart"));
-                    }}
-                    className="relative hover:text-primary transition-colors p-1"
-                    aria-label="Shopping cart"
-                  >
-                    <ShoppingCart className="h-5 w-5" strokeWidth={2.5} />
-                    {cartCount > 0 && (
-                      <span className="absolute -top-1 -right-1 bg-primary text-primary-foreground text-xs rounded-full h-4 w-4 flex items-center justify-center font-medium text-[10px]">
-                        {cartCount}
-                      </span>
-                    )}
-                  </button>
-                </div>
-              </div>
-
-              {/* Desktop header */}
-              <div className="hidden md:flex items-center justify-between py-3 gap-4">
-                {/* Left: Currency Selector */}
-                <div className="shrink-0 w-[120px]">
-                  <CurrencySelector />
-                </div>
-
-                {/* Center: Logo */}
-                <Link href="/" className="shrink-0">
-                  <div className="text-center">
-                    <Image src="/logo-removebg-preview.png"
-                    alt="Mahzskin Logo"
-                    width={100}
-                    height={100}
-                    className="object-cover h-20 w-auto" />
-                  </div>
-                </Link>
-
-                {/* Right: Search, User, Wishlist, Cart */}
-                <div className="flex items-center gap-4 w-[120px] justify-end">
-                  <button
-                    onClick={toggleSearch}
-                    className="hover:text-primary transition-colors"
-                    aria-label="Search"
-                  >
-                    <Search className="h-5 w-5" />
-                  </button>
-
-                  <UserMenu />
-
-                  <Link
-                    href="/wishlist"
-                    className="relative hover:text-primary transition-colors"
-                    aria-label="Wishlist"
-                  >
-                    <Heart className="h-5 w-5" />
-                    {wishlistCount > 0 && (
-                      <span className="absolute -top-2 -right-2 bg-primary text-primary-foreground text-xs rounded-full h-5 w-5 flex items-center justify-center font-medium">
-                        {wishlistCount}
-                      </span>
-                    )}
-                  </Link>
-
-                  <button
-                    onClick={() => {
-                      window.dispatchEvent(new Event("toggleCart"));
-                    }}
-                    className="relative hover:text-primary transition-colors"
-                    aria-label="Shopping cart"
-                  >
-                    <ShoppingCart className="h-5 w-5" />
-                    {cartCount > 0 && (
-                      <span className="absolute -top-2 -right-2 bg-primary text-primary-foreground text-xs rounded-full h-5 w-5 flex items-center justify-center font-medium">
-                        {cartCount}
-                      </span>
-                    )}
-                  </button>
-                </div>
-              </div>
-            </>
-          )}
-
-          {/* Search bar - expandable with overlay */}
+          </div>
 
           {/* Navigation - Desktop - only show when not scrolled */}
           {!isScrolled && (
@@ -404,7 +335,6 @@ export function Header() {
                       >
                         <button className="nav-link-underline text-xs lg:text-sm font-medium tracking-wide hover:text-primary transition-colors flex items-center gap-1">
                           {link.label}
-                          {/* <ChevronDown className={`h-3 w-3 transition-transform duration-200 ${aboutDropdownOpen ? 'rotate-180' : ''}`} /> */}
                         </button>
 
                         {/* Dropdown Menu */}

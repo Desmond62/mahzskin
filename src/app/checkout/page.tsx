@@ -64,7 +64,7 @@ export default function CheckoutPage() {
   const total = subtotal + shippingConverted;
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background pt-[120px] md:pt-[140px]">
       <div className="container mx-auto px-3 sm:px-4 py-6 sm:py-8">
         <div className="max-w-7xl mx-auto">
           {/* Mobile Order Summary Toggle - Only visible on mobile */}

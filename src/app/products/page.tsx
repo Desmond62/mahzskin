@@ -175,7 +175,7 @@ function ProductsContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8E7DD]">
+    <div className="min-h-screen bg-[#F8E7DD] pt-[120px] md:pt-[140px]">
       <div className="container mx-auto px-3 sm:px-4 py-6 sm:py-8">
         <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
         {/* Sidebar Filters - Mobile Drawer */}

@@ -6,7 +6,7 @@ import Image from "next/image";
 
 export default function AboutUsPage() {
   return (
-    <div className="min-h-screen bg-[#F8E7DD]">
+    <div className="min-h-screen bg-[#F8E7DD] pt-[120px] md:pt-[140px]">
       {/* Hero Section - About Us */}
       <ScrollAnimation>
         <section className="py-16 lg:py-24">

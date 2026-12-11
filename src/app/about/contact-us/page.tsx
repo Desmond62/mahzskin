@@ -65,7 +65,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8E7DD]">
+    <div className="min-h-screen bg-[#F8E7DD] pt-[120px] md:pt-[140px]">
       <div className="container mx-auto px-4 py-12">
         <h1 className="text-3xl font-bold text-center mb-12">CONTACT US</h1>
 
