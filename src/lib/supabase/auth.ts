@@ -102,15 +102,32 @@ export async function getCurrentUser(): Promise<User | null> {
   return user;
 }
 
-export async function getSession() {
+export async function resetPassword(email: string) {
   const supabase = createClient();
   
-  const { data: { session }, error } = await supabase.auth.getSession();
+  const { data, error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${window.location.origin}/auth/reset-password`,
+  });
 
   if (error) {
-    console.error('Error getting session:', error);
-    return null;
+    console.error('Error sending reset email:', error);
+    throw error;
   }
 
-  return session;
+  return data;
+}
+
+export async function updatePassword(newPassword: string) {
+  const supabase = createClient();
+  
+  const { data, error } = await supabase.auth.updateUser({
+    password: newPassword,
+  });
+
+  if (error) {
+    console.error('Error updating password:', error);
+    throw error;
+  }
+
+  return data;
 }

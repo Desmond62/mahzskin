@@ -43,6 +43,7 @@ import { ToastContainer } from "@/components/toast"
 import { AppWrapper } from "@/components/app-wrapper"
 import { ConditionalLayout } from "@/components/conditional-layout"
 import { Suspense } from "react"
+import { SessionProvider } from "@/components/session-provider"
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -76,14 +77,16 @@ export default function RootLayout({
         />
       </head>
       <body className={`font-sans ${inter.variable} ${playfair.variable} antialiased bg-[#F8E7DD]`}>
-        <AppWrapper>
-          <Suspense fallback={<div>Loading...</div>}>
-            <ConditionalLayout>
-              {children}
-            </ConditionalLayout>
-            <ToastContainer />
-          </Suspense>
-        </AppWrapper>
+        <SessionProvider>
+          <AppWrapper>
+            <Suspense fallback={<div>Loading...</div>}>
+              <ConditionalLayout>
+                {children}
+              </ConditionalLayout>
+              <ToastContainer />
+            </Suspense>
+          </AppWrapper>
+        </SessionProvider>
         <Analytics />
       </body>
     </html>
