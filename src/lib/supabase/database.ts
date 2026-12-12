@@ -103,17 +103,18 @@ export async function addToCart(userId: string, productId: string, quantity: num
   console.log('🛒 addToCart called:', { userId, productId, quantity });
   
   // Check if item already exists in cart
-  const { data: existing, error: fetchError } = await supabase
+  const { data: existingItems, error: fetchError } = await supabase
     .from('cart_items')
     .select('*')
     .eq('user_id', userId)
-    .eq('product_id', productId)
-    .maybeSingle(); // Use maybeSingle() instead of single() to avoid error when no match
+    .eq('product_id', productId);
 
   if (fetchError) {
     console.error('Error checking existing cart item:', fetchError);
     throw fetchError;
   }
+
+  const existing = existingItems && existingItems.length > 0 ? existingItems[0] : null;
 
   if (existing) {
     console.log('✅ Item exists, updating quantity:', existing.id, 'from', existing.quantity, 'to', existing.quantity + quantity);
