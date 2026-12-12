@@ -100,15 +100,23 @@ export async function getCart(userId: string) {
 export async function addToCart(userId: string, productId: string, quantity: number = 1) {
   const supabase = createClient();
   
+  console.log('🛒 addToCart called:', { userId, productId, quantity });
+  
   // Check if item already exists in cart
-  const { data: existing } = await supabase
+  const { data: existing, error: fetchError } = await supabase
     .from('cart_items')
     .select('*')
     .eq('user_id', userId)
     .eq('product_id', productId)
-    .single();
+    .maybeSingle(); // Use maybeSingle() instead of single() to avoid error when no match
+
+  if (fetchError) {
+    console.error('Error checking existing cart item:', fetchError);
+    throw fetchError;
+  }
 
   if (existing) {
+    console.log('✅ Item exists, updating quantity:', existing.id, 'from', existing.quantity, 'to', existing.quantity + quantity);
     // Update quantity
     const { error } = await supabase
       .from('cart_items')
@@ -120,6 +128,7 @@ export async function addToCart(userId: string, productId: string, quantity: num
       throw error;
     }
   } else {
+    console.log('➕ New item, inserting:', { userId, productId, quantity });
     // Insert new item
     const { error } = await supabase
       .from('cart_items')
@@ -130,6 +139,8 @@ export async function addToCart(userId: string, productId: string, quantity: num
       throw error;
     }
   }
+  
+  console.log('✅ addToCart completed successfully');
 }
 
 export async function updateCartItemQuantity(cartItemId: string, quantity: number) {

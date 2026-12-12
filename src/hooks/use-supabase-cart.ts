@@ -92,8 +92,11 @@ export function useSupabaseCart() {
   }, [loadCart]);
 
   const addToCart = async (productId: string, quantity: number = 1, product?: Product) => {
+    console.log('🔵 Hook addToCart called:', { productId, quantity, productName: product?.name });
+    
     // Logged-in user: save to Supabase
     if (user) {
+      console.log('👤 User logged in, calling DB addToCart');
       await addToCartDB(user.id, productId, quantity);
       await loadCart();
       window.dispatchEvent(new Event("cartUpdated"));
